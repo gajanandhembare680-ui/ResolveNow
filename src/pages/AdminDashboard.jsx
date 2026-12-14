@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { db, auth } from "../firebase";
 import { collection, query, getDocs, doc, deleteDoc, updateDoc, where } from "firebase/firestore";
 import { signOut } from "firebase/auth";
+import InlineDeleteConfirm from '../components/InlineDeleteConfirm';
 import './../index.css';
 
 const AdminDashboard = () => {
@@ -21,6 +22,9 @@ const AdminDashboard = () => {
     const [filterCategory, setFilterCategory] = useState('All');
     const [sortBy, setSortBy] = useState('Newest');
     const [expandedComplaints, setExpandedComplaints] = useState({});
+    const [confirmDeleteTarget, setConfirmDeleteTarget] = useState(null);
+    const [deletingKey, setDeletingKey] = useState(null);
+    const [feedbackMessage, setFeedbackMessage] = useState(null);
 
     const toggleExpand = (id) => {
         setExpandedComplaints(prev => ({
@@ -106,8 +110,16 @@ const AdminDashboard = () => {
         }
     };
 
+    const switchView = (view) => {
+        setActiveView(view);
+        setIsSidebarOpen(false);
+        setConfirmDeleteTarget(null);
+        setFeedbackMessage(null);
+    };
+
     const updateComplaintStatus = async (id, newStatus) => {
         try {
+            setFeedbackMessage(null);
             await updateDoc(doc(db, "complaints", id), {
                 status: newStatus
             });
@@ -117,31 +129,55 @@ const AdminDashboard = () => {
             );
         } catch (error) {
             console.error("Error updating status:", error);
-            alert("Failed to update status");
+            setFeedbackMessage({ type: 'error', text: 'Failed to update complaint status. Please try again.' });
         }
     };
 
-    const handleDelete = async (id) => {
-        if (!window.confirm("Are you sure you want to permanently delete this complaint?")) return;
-
-        try {
-            await deleteDoc(doc(db, "complaints", id));
-            setComplaints(current => current.filter(c => c.id !== id));
-        } catch (error) {
-            console.error("Error deleting complaint:", error);
-            alert("Failed to delete complaint");
+    const DELETE_CONFIG = {
+        complaint: {
+            collectionName: 'complaints',
+            successText: 'Complaint deleted successfully.',
+            errorText: 'Failed to delete complaint. Please try again.'
+        },
+        user: {
+            collectionName: 'user',
+            successText: 'User account deleted successfully.',
+            errorText: 'Failed to delete user account. Please try again.'
         }
     };
 
-    const handleDeleteUser = async (id) => {
-        if (!window.confirm("Are you sure you want to permanently delete this user account?")) return;
+    const requestDelete = (type, id) => {
+        setFeedbackMessage(null);
+        setConfirmDeleteTarget(prev =>
+            prev?.type === type && prev?.id === id ? null : { type, id }
+        );
+    };
 
+    const cancelDelete = () => {
+        setConfirmDeleteTarget(null);
+    };
+
+    const confirmDelete = async (type, id) => {
+        const config = DELETE_CONFIG[type];
+        if (!config) return;
+
+        const key = `${type}:${id}`;
         try {
-            await deleteDoc(doc(db, "user", id));
-            setUsersList(current => current.filter(u => u.id !== id));
+            setDeletingKey(key);
+            setFeedbackMessage(null);
+            await deleteDoc(doc(db, config.collectionName, id));
+            if (type === 'complaint') {
+                setComplaints(current => current.filter(c => c.id !== id));
+            } else {
+                setUsersList(current => current.filter(u => u.id !== id));
+            }
+            setConfirmDeleteTarget(null);
+            setFeedbackMessage({ type: 'success', text: config.successText });
         } catch (error) {
-            console.error("Error deleting user:", error);
-            alert("Failed to delete user account");
+            console.error(`Error deleting ${type}:`, error);
+            setFeedbackMessage({ type: 'error', text: config.errorText });
+        } finally {
+            setDeletingKey(null);
         }
     };
 
@@ -267,7 +303,7 @@ const AdminDashboard = () => {
                 <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
                     <a
                         href="#"
-                        onClick={(e) => { e.preventDefault(); setActiveView('management'); setIsSidebarOpen(false); }}
+                        onClick={(e) => { e.preventDefault(); switchView('management'); }}
                         className={`nav-pill ${activeView === 'management' ? 'active' : ''}`}
                         style={{ justifyContent: 'space-between' }}
                     >
@@ -290,7 +326,7 @@ const AdminDashboard = () => {
                     </a>
                     <a
                         href="#"
-                        onClick={(e) => { e.preventDefault(); setActiveView('all'); setIsSidebarOpen(false); }}
+                        onClick={(e) => { e.preventDefault(); switchView('all'); }}
                         className={`nav-pill ${activeView === 'all' ? 'active' : ''}`}
                     >
                         <FileText size={19} />
@@ -298,7 +334,7 @@ const AdminDashboard = () => {
                     </a>
                     <a
                         href="#"
-                        onClick={(e) => { e.preventDefault(); setActiveView('users'); setIsSidebarOpen(false); }}
+                        onClick={(e) => { e.preventDefault(); switchView('users'); }}
                         className={`nav-pill ${activeView === 'users' ? 'active' : ''}`}
                         style={{ justifyContent: 'space-between' }}
                     >
@@ -379,6 +415,25 @@ const AdminDashboard = () => {
             </aside>
 
             <main className="dashboard-main" style={{ flex: 1, padding: '1.75rem 2.25rem 2rem 1rem', display: 'flex', flexDirection: 'column', gap: '1.75rem', overflowY: 'auto' }}>
+                {feedbackMessage && (
+                    <div
+                        className={feedbackMessage.type === 'error' ? 'alert-error' : 'alert-success'}
+                        style={{ justifyContent: 'space-between', marginBottom: 0 }}
+                    >
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                            {feedbackMessage.type === 'error' ? <AlertCircle size={17} /> : <CheckCircle size={17} />}
+                            {feedbackMessage.text}
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => setFeedbackMessage(null)}
+                            aria-label="Dismiss message"
+                            style={{ background: 'transparent', border: 'none', color: 'inherit', cursor: 'pointer', display: 'flex', padding: '0.15rem' }}
+                        >
+                            <X size={16} />
+                        </button>
+                    </div>
+                )}
                 {activeView === 'management' && (
                     <>
                         <header className="dashboard-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -725,192 +780,229 @@ const AdminDashboard = () => {
                                 </div>
                             ) : (
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-                                    {filteredHistoryComplaints.map(complaint => {
-                                        const colors = getStatusColor(complaint.status);
-                                        const isExpanded = expandedComplaints[complaint.id];
-                                        return (
-                                            <div
-                                                key={complaint.id}
-                                                onClick={() => toggleExpand(complaint.id)}
-                                                className="surface-card list-item-mobile"
-                                                style={{
-                                                    display: 'flex',
-                                                    alignItems: 'flex-start',
-                                                    justifyContent: 'space-between',
-                                                    padding: '1.4rem',
-                                                    cursor: 'pointer'
-                                                }}
-                                            >
-                                                <div style={{ flex: 1, paddingRight: '1rem' }}>
-                                                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.45rem', flexWrap: 'wrap' }}>
-                                                        <h3 style={{ fontSize: '1.12rem', fontWeight: '700', color: 'var(--text-primary)', margin: 0 }}>{complaint.title}</h3>
-                                                    </div>
-                                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.88rem', color: 'var(--text-secondary)', fontWeight: '500', flexWrap: 'wrap' }}>
-                                                        <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}><Users size={15} style={{ color: 'var(--accent-primary)' }} /> {complaint.student || 'Student'}</span>
-                                                        <span>•</span>
-                                                        <span style={{ color: 'var(--accent-light)' }}>{complaint.category || 'General'}</span>
-                                                        <span>•</span>
-                                                        <span>{formatDate(complaint.date)}</span>
-                                                    </div>
-                                                    {isExpanded && (
-                                                        <div style={{
-                                                            padding: '0.85rem 1rem',
-                                                            background: 'rgba(10, 14, 22, 0.78)',
-                                                            borderRadius: '0.65rem',
-                                                            marginTop: '0.9rem',
-                                                            border: '1px solid rgba(251, 146, 60, 0.18)'
-                                                        }}>
-                                                            <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.6, margin: 0 }}>{complaint.description || complaint.issue}</p>
-                                                        </div>
-                                                    )}
-                                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.75rem', color: 'var(--accent-primary)', fontSize: '0.82rem', fontWeight: '600' }}>
-                                                        {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-                                                        {isExpanded ? 'Hide Details' : 'View Details'}
-                                                    </div>
-                                                </div>
-                                                <div className="list-item-mobile-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                                    <div style={{
-                                                        display: 'flex',
-                                                        alignItems: 'center',
-                                                        gap: '0.45rem',
-                                                        padding: '0.42rem 0.9rem',
-                                                        borderRadius: '999px',
-                                                        background: colors.bg,
-                                                        color: colors.text,
-                                                        border: `1px solid ${colors.border}`,
-                                                        fontWeight: '700',
-                                                        fontSize: '0.82rem',
-                                                        textTransform: 'capitalize',
-                                                        whiteSpace: 'nowrap'
-                                                    }}>
-                                                        {getStatusIcon(complaint.status)} {complaint.status}
-                                                    </div>
+                                     {filteredHistoryComplaints.map(complaint => {
+                                         const colors = getStatusColor(complaint.status);
+                                         const isExpanded = expandedComplaints[complaint.id];
+                                         const isConfirmingDelete = confirmDeleteTarget?.type === 'complaint' && confirmDeleteTarget?.id === complaint.id;
+                                         return (
+                                             <div
+                                                 key={complaint.id}
+                                                 onClick={() => toggleExpand(complaint.id)}
+                                                 className="surface-card"
+                                                 style={{
+                                                     display: 'flex',
+                                                     flexDirection: 'column',
+                                                     padding: '1.4rem',
+                                                     cursor: 'pointer'
+                                                 }}
+                                             >
+                                                 <div
+                                                     className="list-item-mobile"
+                                                     style={{
+                                                         display: 'flex',
+                                                         alignItems: 'flex-start',
+                                                         justifyContent: 'space-between',
+                                                         width: '100%'
+                                                     }}
+                                                 >
+                                                     <div style={{ flex: 1, paddingRight: '1rem' }}>
+                                                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.45rem', flexWrap: 'wrap' }}>
+                                                             <h3 style={{ fontSize: '1.12rem', fontWeight: '700', color: 'var(--text-primary)', margin: 0 }}>{complaint.title}</h3>
+                                                         </div>
+                                                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.88rem', color: 'var(--text-secondary)', fontWeight: '500', flexWrap: 'wrap' }}>
+                                                             <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}><Users size={15} style={{ color: 'var(--accent-primary)' }} /> {complaint.student || 'Student'}</span>
+                                                             <span>•</span>
+                                                             <span style={{ color: 'var(--accent-light)' }}>{complaint.category || 'General'}</span>
+                                                             <span>•</span>
+                                                             <span>{formatDate(complaint.date)}</span>
+                                                         </div>
+                                                         {isExpanded && (
+                                                             <div style={{
+                                                                 padding: '0.85rem 1rem',
+                                                                 background: 'rgba(10, 14, 22, 0.78)',
+                                                                 borderRadius: '0.65rem',
+                                                                 marginTop: '0.9rem',
+                                                                 border: '1px solid rgba(251, 146, 60, 0.18)'
+                                                             }}>
+                                                                 <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.6, margin: 0 }}>{complaint.description || complaint.issue}</p>
+                                                             </div>
+                                                         )}
+                                                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.75rem', color: 'var(--accent-primary)', fontSize: '0.82rem', fontWeight: '600' }}>
+                                                             {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                                                             {isExpanded ? 'Hide Details' : 'View Details'}
+                                                         </div>
+                                                     </div>
+                                                     <div className="list-item-mobile-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                                         <div style={{
+                                                             display: 'flex',
+                                                             alignItems: 'center',
+                                                             gap: '0.45rem',
+                                                             padding: '0.42rem 0.9rem',
+                                                             borderRadius: '999px',
+                                                             background: colors.bg,
+                                                             color: colors.text,
+                                                             border: `1px solid ${colors.border}`,
+                                                             fontWeight: '700',
+                                                             fontSize: '0.82rem',
+                                                             textTransform: 'capitalize',
+                                                             whiteSpace: 'nowrap'
+                                                         }}>
+                                                             {getStatusIcon(complaint.status)} {complaint.status}
+                                                         </div>
 
-                                                    <button
-                                                        onClick={(e) => { e.stopPropagation(); handleDelete(complaint.id); }}
-                                                        className="btn-danger-icon"
-                                                        title="Delete Complaint"
-                                                    >
-                                                        <Trash2 size={16} />
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                )}
+                                                         <button
+                                                             onClick={(e) => { e.stopPropagation(); requestDelete('complaint', complaint.id); }}
+                                                             className="btn-danger-icon"
+                                                             title="Delete Complaint"
+                                                         >
+                                                             <Trash2 size={16} />
+                                                         </button>
+                                                     </div>
+                                                 </div>
 
-                {activeView === 'users' && (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-                        <header className="dashboard-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <div>
-                                <span style={{ fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-primary)' }}>
-                                    Directory
-                                </span>
-                                <h1 className="desktop-header-title" style={{ fontSize: '1.95rem', fontWeight: '800', color: 'var(--text-primary)', margin: '0.2rem 0 0 0', letterSpacing: '-0.025em' }}>User Management</h1>
-                                <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', margin: '0.4rem 0 0 0' }}>Manage registered student accounts and portal access.</p>
-                            </div>
-                        </header>
+                                                 {isConfirmingDelete && (
+                                                     <InlineDeleteConfirm
+                                                         message="Do you want to delete this complaint?"
+                                                         confirmLabel="Yes, Delete"
+                                                         cancelLabel="Cancel"
+                                                         isDeleting={deletingKey === `complaint:${complaint.id}`}
+                                                         onCancel={cancelDelete}
+                                                         onConfirm={() => confirmDelete('complaint', complaint.id)}
+                                                     />
+                                                 )}
+                                             </div>
+                                         );
+                                     })}
+                                 </div>
+                             )}
+                         </div>
+                     </div>
+                 )}
 
-                        <div className="glass-panel" style={{ padding: '2rem', borderRadius: '1.25rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
-                                <h2 style={{ fontSize: '1.45rem', fontWeight: '800', color: 'var(--text-primary)', margin: 0 }}>Registered Students</h2>
-                                <span style={{
-                                    fontSize: '0.85rem',
-                                    color: 'var(--accent-light)',
-                                    fontWeight: '600',
-                                    padding: '0.35rem 0.95rem',
-                                    background: 'rgba(249, 115, 22, 0.12)',
-                                    borderRadius: '999px',
-                                    border: '1px solid rgba(251, 146, 60, 0.28)'
-                                }}>
-                                    Total: {usersList.length} users
-                                </span>
-                            </div>
+                 {activeView === 'users' && (
+                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+                         <header className="dashboard-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                             <div>
+                                 <span style={{ fontSize: '0.78rem', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-primary)' }}>
+                                     Directory
+                                 </span>
+                                 <h1 className="desktop-header-title" style={{ fontSize: '1.95rem', fontWeight: '800', color: 'var(--text-primary)', margin: '0.2rem 0 0 0', letterSpacing: '-0.025em' }}>User Management</h1>
+                                 <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', margin: '0.4rem 0 0 0' }}>Manage registered student accounts and portal access.</p>
+                             </div>
+                         </header>
 
-                            {usersList.length === 0 ? (
-                                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)', minHeight: '280px' }}>
-                                    <Users size={54} style={{ opacity: 0.4, marginBottom: '1rem', color: 'var(--accent-primary)' }} />
-                                    <p style={{ fontSize: '1.1rem', fontWeight: '500' }}>No users found.</p>
-                                </div>
-                            ) : (
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-                                    {usersList.map(user => (
-                                        <div key={user.id} className="surface-card list-item-mobile" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1.35rem' }}>
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: 1 }}>
-                                                <div style={{
-                                                    width: '44px',
-                                                    height: '44px',
-                                                    borderRadius: '50%',
-                                                    background: 'rgba(249, 115, 22, 0.14)',
-                                                    border: '1px solid rgba(251, 146, 60, 0.34)',
-                                                    color: 'var(--accent-light)',
-                                                    display: 'flex',
-                                                    alignItems: 'center',
-                                                    justifyContent: 'center',
-                                                    fontWeight: '700',
-                                                    fontSize: '1rem',
-                                                    flexShrink: 0
-                                                }}>
-                                                    {user.name ? user.name.charAt(0).toUpperCase() : <User size={18} />}
-                                                </div>
-                                                <div>
-                                                    <h3 style={{ fontSize: '1.08rem', fontWeight: '700', color: 'var(--text-primary)', margin: '0 0 0.3rem 0' }}>{user.name}</h3>
-                                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', fontSize: '0.88rem', color: 'var(--text-secondary)', fontWeight: '500', flexWrap: 'wrap' }}>
-                                                        <span>{user.email}</span>
-                                                        <span>•</span>
-                                                        <span style={{
-                                                            textTransform: 'capitalize',
-                                                            color: 'var(--accent-light)',
-                                                            background: 'rgba(249, 115, 22, 0.12)',
-                                                            padding: '0.12rem 0.55rem',
-                                                            borderRadius: '999px',
-                                                            fontSize: '0.78rem',
-                                                            border: '1px solid rgba(251, 146, 60, 0.28)'
-                                                        }}>
-                                                            {user.role}
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                                                <button
-                                                    onClick={() => handleDeleteUser(user.id)}
-                                                    style={{
-                                                        background: 'rgba(239, 68, 68, 0.1)',
-                                                        border: '1px solid rgba(248, 113, 113, 0.3)',
-                                                        color: '#f87171',
-                                                        padding: '0.55rem 1rem',
-                                                        borderRadius: '0.7rem',
-                                                        cursor: 'pointer',
-                                                        display: 'flex',
-                                                        alignItems: 'center',
-                                                        gap: '0.45rem',
-                                                        fontWeight: '600',
-                                                        fontSize: '0.88rem',
-                                                        transition: 'all 0.2s'
-                                                    }}
-                                                    title="Delete Account"
-                                                    onMouseOver={(e) => {
-                                                        e.currentTarget.style.background = 'rgba(239, 68, 68, 0.22)';
-                                                        e.currentTarget.style.borderColor = 'rgba(248, 113, 113, 0.55)';
-                                                    }}
-                                                    onMouseOut={(e) => {
-                                                        e.currentTarget.style.background = 'rgba(239, 68, 68, 0.1)';
-                                                        e.currentTarget.style.borderColor = 'rgba(248, 113, 113, 0.3)';
-                                                    }}
-                                                >
-                                                    <Trash2 size={15} /> Delete
-                                                </button>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
+                         <div className="glass-panel" style={{ padding: '2rem', borderRadius: '1.25rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+                                 <h2 style={{ fontSize: '1.45rem', fontWeight: '800', color: 'var(--text-primary)', margin: 0 }}>Registered Students</h2>
+                                 <span style={{
+                                     fontSize: '0.85rem',
+                                     color: 'var(--accent-light)',
+                                     fontWeight: '600',
+                                     padding: '0.35rem 0.95rem',
+                                     background: 'rgba(249, 115, 22, 0.12)',
+                                     borderRadius: '999px',
+                                     border: '1px solid rgba(251, 146, 60, 0.28)'
+                                 }}>
+                                     Total: {usersList.length} users
+                                 </span>
+                             </div>
+
+                             {usersList.length === 0 ? (
+                                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)', minHeight: '280px' }}>
+                                     <Users size={54} style={{ opacity: 0.4, marginBottom: '1rem', color: 'var(--accent-primary)' }} />
+                                     <p style={{ fontSize: '1.1rem', fontWeight: '500' }}>No users found.</p>
+                                 </div>
+                             ) : (
+                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+                                     {usersList.map(user => {
+                                         const isConfirmingDelete = confirmDeleteTarget?.type === 'user' && confirmDeleteTarget?.id === user.id;
+                                         return (
+                                             <div key={user.id} className="surface-card" style={{ display: 'flex', flexDirection: 'column', padding: '1.35rem' }}>
+                                                 <div className="list-item-mobile" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                                                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: 1 }}>
+                                                         <div style={{
+                                                             width: '44px',
+                                                             height: '44px',
+                                                             borderRadius: '50%',
+                                                             background: 'rgba(249, 115, 22, 0.14)',
+                                                             border: '1px solid rgba(251, 146, 60, 0.34)',
+                                                             color: 'var(--accent-light)',
+                                                             display: 'flex',
+                                                             alignItems: 'center',
+                                                             justifyContent: 'center',
+                                                             fontWeight: '700',
+                                                             fontSize: '1rem',
+                                                             flexShrink: 0
+                                                         }}>
+                                                             {user.name ? user.name.charAt(0).toUpperCase() : <User size={18} />}
+                                                         </div>
+                                                         <div>
+                                                             <h3 style={{ fontSize: '1.08rem', fontWeight: '700', color: 'var(--text-primary)', margin: '0 0 0.3rem 0' }}>{user.name}</h3>
+                                                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', fontSize: '0.88rem', color: 'var(--text-secondary)', fontWeight: '500', flexWrap: 'wrap' }}>
+                                                                 <span>{user.email}</span>
+                                                                 <span>•</span>
+                                                                 <span style={{
+                                                                     textTransform: 'capitalize',
+                                                                     color: 'var(--accent-light)',
+                                                                     background: 'rgba(249, 115, 22, 0.12)',
+                                                                     padding: '0.12rem 0.55rem',
+                                                                     borderRadius: '999px',
+                                                                     fontSize: '0.78rem',
+                                                                     border: '1px solid rgba(251, 146, 60, 0.28)'
+                                                                 }}>
+                                                                     {user.role}
+                                                                 </span>
+                                                             </div>
+                                                         </div>
+                                                     </div>
+                                                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                                                         <button
+                                                             onClick={() => requestDelete('user', user.id)}
+                                                             style={{
+                                                                 background: 'rgba(239, 68, 68, 0.1)',
+                                                                 border: '1px solid rgba(248, 113, 113, 0.3)',
+                                                                 color: '#f87171',
+                                                                 padding: '0.55rem 1rem',
+                                                                 borderRadius: '0.7rem',
+                                                                 cursor: 'pointer',
+                                                                 display: 'flex',
+                                                                 alignItems: 'center',
+                                                                 gap: '0.45rem',
+                                                                 fontWeight: '600',
+                                                                 fontSize: '0.88rem',
+                                                                 transition: 'all 0.2s'
+                                                             }}
+                                                             title="Delete Account"
+                                                             onMouseOver={(e) => {
+                                                                 e.currentTarget.style.background = 'rgba(239, 68, 68, 0.22)';
+                                                                 e.currentTarget.style.borderColor = 'rgba(248, 113, 113, 0.55)';
+                                                             }}
+                                                             onMouseOut={(e) => {
+                                                                 e.currentTarget.style.background = 'rgba(239, 68, 68, 0.1)';
+                                                                 e.currentTarget.style.borderColor = 'rgba(248, 113, 113, 0.3)';
+                                                             }}
+                                                         >
+                                                             <Trash2 size={15} /> Delete
+                                                         </button>
+                                                     </div>
+                                                 </div>
+
+                                                 {isConfirmingDelete && (
+                                                     <InlineDeleteConfirm
+                                                         message="Do you want to delete this user account?"
+                                                         confirmLabel="Yes, Delete"
+                                                         cancelLabel="Cancel"
+                                                         isDeleting={deletingKey === `user:${user.id}`}
+                                                         onCancel={cancelDelete}
+                                                         onConfirm={() => confirmDelete('user', user.id)}
+                                                     />
+                                                 )}
+                                             </div>
+                                         );
+                                     })}
+                                 </div>
+                             )}
+                         </div>
                     </div>
                 )}
             </main>
