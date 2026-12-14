@@ -1,55 +1,195 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, Zap, BarChart3, Menu, X } from 'lucide-react';
+import {
+    ArrowRight,
+    ShieldCheck,
+    Zap,
+    BarChart3,
+    Menu,
+    X,
+    Sparkles,
+    Clock,
+    EyeOff,
+    FileWarning,
+    Flame,
+    Lock,
+    CheckCircle2
+} from 'lucide-react';
 
 const Introduction = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+    const manualProblems = [
+        {
+            icon: Clock,
+            title: 'Long Wait Times',
+            desc: 'Action is delayed across departments because issues pile up faster than paper can travel.',
+            accent: '#f87171',
+            glow: 'rgba(248, 113, 113, 0.14)',
+            border: 'rgba(248, 113, 113, 0.25)'
+        },
+        {
+            icon: EyeOff,
+            title: 'Black Box Effect',
+            desc: 'The moment a complaint is filed, it vanishes. Users have no idea when or if they will be heard.',
+            accent: '#fb923c',
+            glow: 'rgba(251, 146, 60, 0.14)',
+            border: 'rgba(251, 146, 60, 0.25)'
+        },
+        {
+            icon: FileWarning,
+            title: 'Missing Details',
+            desc: 'Critical descriptions, timelines, and status history get lost across messy email threads and spreadsheets.',
+            accent: '#fbbf24',
+            glow: 'rgba(251, 191, 36, 0.15)',
+            border: 'rgba(251, 191, 36, 0.28)'
+        },
+        {
+            icon: Flame,
+            title: 'Admin Burnout',
+            desc: 'Teams are overwhelmed manually sorting and tracking issues instead of actually resolving them.',
+            accent: '#a78bfa',
+            glow: 'rgba(167, 139, 250, 0.14)',
+            border: 'rgba(167, 139, 250, 0.25)'
+        }
+    ];
+
+    const features = [
+        {
+            icon: Zap,
+            title: 'Lightning Fast',
+            desc: 'Submit complaints in seconds with a distraction-free, structured portal built for clarity.'
+        },
+        {
+            icon: ShieldCheck,
+            title: 'Live Transparency',
+            desc: 'Track every status update in real time from submission to acceptance and final resolution.'
+        },
+        {
+            icon: BarChart3,
+            title: 'Admin Command Center',
+            desc: 'Administrators get instant statistics, smart filters, and one-click resolution workflows.'
+        },
+        {
+            icon: Lock,
+            title: 'Strict Privacy',
+            desc: 'Your complaints stay 100% confidential. Students can only access and manage their own tickets.'
+        }
+    ];
+
+    const steps = [
+        { step: '01', title: 'Submit Issue', desc: 'Students log in and submit their complaints with category and full details.' },
+        { step: '02', title: 'Admin Review', desc: 'Administrators review incoming tickets, filter priorities, and accept valid issues.' },
+        { step: '03', title: 'Resolution', desc: 'Dedicated campus teams work through accepted issues systematically.' },
+        { step: '04', title: 'Status Update', desc: 'Students see live status transitions as issues move toward resolution.' }
+    ];
+
     return (
         <div style={{
             minHeight: '100vh',
-            background: 'linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%)',
+            background: 'var(--bg-gradient)',
+            color: 'var(--text-primary)',
             display: 'flex',
             flexDirection: 'column',
-            fontFamily: 'Inter, system-ui, sans-serif'
+            fontFamily: 'Inter, system-ui, sans-serif',
+            position: 'relative',
+            overflowX: 'hidden'
         }}>
+            {/* Subtle Tech Grid Backdrop */}
+            <div style={{
+                position: 'absolute',
+                inset: 0,
+                backgroundImage:
+                    'linear-gradient(rgba(251, 191, 36, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(251, 191, 36, 0.04) 1px, transparent 1px)',
+                backgroundSize: '48px 48px',
+                maskImage: 'radial-gradient(ellipse 80% 55% at 50% 0%, #000 40%, transparent 100%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 80% 55% at 50% 0%, #000 40%, transparent 100%)',
+                pointerEvents: 'none'
+            }} />
+
             {/* Navbar */}
-            <nav style={{ padding: '1.5rem 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#0f172a' }}>
-                    <ShieldCheck size={32} style={{ color: '#3b82f6' }} />
-                    <span style={{ fontSize: '1.5rem', fontWeight: '800', letterSpacing: '-0.025em' }}>ResolveNow</span>
-                </div>
+            <nav style={{
+                padding: '1rem 2rem',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                position: 'sticky',
+                top: 0,
+                zIndex: 40,
+                background: 'rgba(9, 8, 7, 0.84)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                borderBottom: '1px solid rgba(251, 191, 36, 0.16)'
+            }}>
+                <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#fafaf9', textDecoration: 'none' }}>
+                    <div style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '0.75rem',
+                        background: 'rgba(245, 158, 11, 0.14)',
+                        border: '1px solid rgba(251, 191, 36, 0.35)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#fbbf24',
+                        boxShadow: '0 0 20px rgba(245, 158, 11, 0.2)'
+                    }}>
+                        <ShieldCheck size={22} />
+                    </div>
+                    <span style={{ fontSize: '1.35rem', fontWeight: '800', letterSpacing: '-0.03em' }}>
+                        Resolve<span style={{ color: '#fbbf24' }}>Now</span>
+                    </span>
+                </Link>
 
                 {/* Desktop Menu */}
-                <div className="intro-desktop-menu" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-                    <Link to="/privacy-policy" style={{ color: '#475569', textDecoration: 'none', fontWeight: '500', fontSize: '0.95rem', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#0f172a'} onMouseOut={(e) => e.target.style.color = '#475569'}>Privacy Policy</Link>
-                    <Link to="/terms-of-service" style={{ color: '#475569', textDecoration: 'none', fontWeight: '500', fontSize: '0.95rem', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#0f172a'} onMouseOut={(e) => e.target.style.color = '#475569'}>Terms of Service</Link>
-                    <Link to="/cookie-policy" style={{ color: '#475569', textDecoration: 'none', fontWeight: '500', fontSize: '0.95rem', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#0f172a'} onMouseOut={(e) => e.target.style.color = '#475569'}>Cookie Policy</Link>
+                <div className="intro-desktop-menu" style={{ display: 'flex', alignItems: 'center', gap: '1.75rem' }}>
+                    <Link to="/privacy-policy" style={{ color: '#a8a29e', textDecoration: 'none', fontWeight: '500', fontSize: '0.92rem', transition: 'color 0.2s' }}
+                        onMouseOver={(e) => { e.currentTarget.style.color = '#fde68a'; }}
+                        onMouseOut={(e) => { e.currentTarget.style.color = '#a8a29e'; }}>
+                        Privacy Policy
+                    </Link>
+                    <Link to="/terms-of-service" style={{ color: '#a8a29e', textDecoration: 'none', fontWeight: '500', fontSize: '0.92rem', transition: 'color 0.2s' }}
+                        onMouseOver={(e) => { e.currentTarget.style.color = '#fde68a'; }}
+                        onMouseOut={(e) => { e.currentTarget.style.color = '#a8a29e'; }}>
+                        Terms of Service
+                    </Link>
+                    <Link to="/cookie-policy" style={{ color: '#a8a29e', textDecoration: 'none', fontWeight: '500', fontSize: '0.92rem', transition: 'color 0.2s' }}
+                        onMouseOver={(e) => { e.currentTarget.style.color = '#fde68a'; }}
+                        onMouseOut={(e) => { e.currentTarget.style.color = '#a8a29e'; }}>
+                        Cookie Policy
+                    </Link>
                     <Link to="/role-selection" style={{
-                        padding: '0.5rem 1.25rem',
-                        background: '#ffffff',
-                        color: '#0f172a',
-                        borderRadius: '2rem',
+                        padding: '0.55rem 1.35rem',
+                        background: 'var(--accent-gradient)',
+                        color: '#140e02',
+                        borderRadius: '999px',
                         textDecoration: 'none',
-                        fontWeight: '600',
+                        fontWeight: '700',
                         fontSize: '0.9rem',
-                        boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
+                        boxShadow: '0 8px 20px -4px rgba(245, 158, 11, 0.45)',
                         transition: 'all 0.2s ease',
-                        marginLeft: '0.5rem'
+                        marginLeft: '0.25rem'
                     }}
-                        onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.1)'; }}
-                        onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 6px -1px rgba(0,0,0,0.05)'; }}>
+                        onMouseOver={(e) => {
+                            e.currentTarget.style.transform = 'translateY(-2px)';
+                            e.currentTarget.style.boxShadow = '0 12px 26px -4px rgba(245, 158, 11, 0.65)';
+                        }}
+                        onMouseOut={(e) => {
+                            e.currentTarget.style.transform = 'translateY(0)';
+                            e.currentTarget.style.boxShadow = '0 8px 20px -4px rgba(245, 158, 11, 0.45)';
+                        }}>
                         Sign In
                     </Link>
                 </div>
 
                 {/* Mobile Menu Toggle */}
                 <button
-                    className="intro-mobile-toggle"
+                    className="intro-mobile-toggle mobile-toggle"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#0f172a', display: 'none' }}
+                    aria-label="Toggle navigation menu"
+                    style={{ display: 'none' }}
                 >
-                    {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                    {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
 
                 {/* Mobile Menu Dropdown */}
@@ -59,26 +199,21 @@ const Introduction = () => {
                         top: '100%',
                         left: 0,
                         right: 0,
-                        background: '#ffffff',
+                        background: 'rgba(14, 12, 9, 0.97)',
+                        backdropFilter: 'blur(16px)',
                         padding: '1.5rem',
                         display: 'flex',
                         flexDirection: 'column',
-                        gap: '1rem',
-                        boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)',
-                        borderBottom: '1px solid #e2e8f0',
+                        gap: '0.75rem',
+                        boxShadow: '0 20px 40px -10px rgba(0, 0, 0, 0.85)',
+                        borderBottom: '1px solid rgba(251, 191, 36, 0.22)',
                         zIndex: 50
                     }}>
-                        <Link to="/privacy-policy" onClick={() => setIsMenuOpen(false)} style={{ color: '#475569', textDecoration: 'none', fontWeight: '500', fontSize: '1.05rem', padding: '0.5rem 0' }}>Privacy Policy</Link>
-                        <Link to="/terms-of-service" onClick={() => setIsMenuOpen(false)} style={{ color: '#475569', textDecoration: 'none', fontWeight: '500', fontSize: '1.05rem', padding: '0.5rem 0' }}>Terms of Service</Link>
-                        <Link to="/cookie-policy" onClick={() => setIsMenuOpen(false)} style={{ color: '#475569', textDecoration: 'none', fontWeight: '500', fontSize: '1.05rem', padding: '0.5rem 0' }}>Cookie Policy</Link>
-                        <Link to="/role-selection" onClick={() => setIsMenuOpen(false)} style={{
-                            padding: '0.75rem',
-                            background: '#2563eb',
-                            color: '#ffffff',
-                            borderRadius: '0.5rem',
+                        <Link to="/privacy-policy" onClick={() => setIsMenuOpen(false)} style={{ color: '#d6d3d1', textDecoration: 'none', fontWeight: '500', fontSize: '1rem', padding: '0.6rem 0' }}>Privacy Policy</Link>
+                        <Link to="/terms-of-service" onClick={() => setIsMenuOpen(false)} style={{ color: '#d6d3d1', textDecoration: 'none', fontWeight: '500', fontSize: '1rem', padding: '0.6rem 0' }}>Terms of Service</Link>
+                        <Link to="/cookie-policy" onClick={() => setIsMenuOpen(false)} style={{ color: '#d6d3d1', textDecoration: 'none', fontWeight: '500', fontSize: '1rem', padding: '0.6rem 0' }}>Cookie Policy</Link>
+                        <Link to="/role-selection" onClick={() => setIsMenuOpen(false)} className="btn-primary" style={{
                             textDecoration: 'none',
-                            fontWeight: '600',
-                            fontSize: '1rem',
                             textAlign: 'center',
                             marginTop: '0.5rem'
                         }}>
@@ -89,296 +224,348 @@ const Introduction = () => {
             </nav>
 
             {/* Hero Section */}
-            <main style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '4rem 2rem', textAlign: 'center' }}>
+            <main style={{
+                flex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '5rem 1.5rem 5rem',
+                textAlign: 'center',
+                position: 'relative',
+                zIndex: 1
+            }}>
                 <div style={{
-                    padding: '0.5rem 1rem',
-                    background: 'rgba(59, 130, 246, 0.1)',
-                    color: '#2563eb',
-                    borderRadius: '2rem',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.5rem 1.1rem',
+                    background: 'rgba(245, 158, 11, 0.12)',
+                    color: '#fde68a',
+                    borderRadius: '999px',
                     fontWeight: '600',
-                    fontSize: '0.875rem',
+                    fontSize: '0.85rem',
                     marginBottom: '2rem',
-                    border: '1px solid rgba(59, 130, 246, 0.2)'
+                    border: '1px solid rgba(251, 191, 36, 0.32)',
+                    boxShadow: '0 0 24px rgba(245, 158, 11, 0.15)'
                 }}>
-                    ✨ The New Standard for Campus Management
+                    <Sparkles size={15} style={{ color: '#fbbf24' }} />
+                    <span>The Modern Standard for Campus Issue Resolution</span>
                 </div>
 
                 <h1 style={{
-                    fontSize: 'clamp(3rem, 5vw, 4.5rem)',
+                    fontSize: 'clamp(2.5rem, 5.5vw, 4.4rem)',
                     fontWeight: '800',
-                    color: '#0f172a',
-                    lineHeight: '1.1',
+                    color: '#fafaf9',
+                    lineHeight: '1.08',
                     marginBottom: '1.5rem',
-                    maxWidth: '800px',
-                    letterSpacing: '-0.025em'
+                    maxWidth: '860px',
+                    letterSpacing: '-0.035em'
                 }}>
                     A smarter way to handle <br />
                     <span style={{
-                        background: 'linear-gradient(to right, #2563eb, #7c3aed)',
+                        background: 'linear-gradient(90deg, #fef3c7 0%, #fbbf24 45%, #f59e0b 100%)',
                         WebkitBackgroundClip: 'text',
                         WebkitTextFillColor: 'transparent'
                     }}>campus complaints.</span>
                 </h1>
 
                 <p style={{
-                    fontSize: '1.25rem',
-                    color: '#475569',
-                    maxWidth: '600px',
-                    marginBottom: '3rem',
-                    lineHeight: '1.6'
+                    fontSize: 'clamp(1.05rem, 2vw, 1.22rem)',
+                    color: '#a8a29e',
+                    maxWidth: '640px',
+                    marginBottom: '2.75rem',
+                    lineHeight: '1.65'
                 }}>
-                    Streamline your institution's issue resolution process. Empower students to report problems easily and give administrators the tools to solve them efficiently.
+                    Replace slow paper trails with instant digital clarity. Empower students to report issues effortlessly and give administrators a focused command center to resolve them fast.
                 </p>
 
-                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' }}>
                     <Link to="/role-selection" style={{
-                        display: 'flex',
+                        display: 'inline-flex',
                         alignItems: 'center',
-                        gap: '0.5rem',
-                        padding: '1rem 2rem',
-                        background: '#2563eb',
-                        color: '#ffffff',
-                        borderRadius: '3rem',
+                        gap: '0.6rem',
+                        padding: '0.95rem 2.15rem',
+                        background: 'var(--accent-gradient)',
+                        color: '#140e02',
+                        borderRadius: '999px',
                         textDecoration: 'none',
-                        fontWeight: '600',
-                        fontSize: '1.1rem',
-                        boxShadow: '0 10px 15px -3px rgba(37, 99, 235, 0.3)',
+                        fontWeight: '700',
+                        fontSize: '1.05rem',
+                        border: '1px solid rgba(253, 230, 138, 0.4)',
+                        boxShadow: '0 12px 30px -6px rgba(245, 158, 11, 0.5)',
                         transition: 'all 0.2s ease'
                     }}
-                        onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.background = '#1d4ed8'; }}
-                        onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.background = '#2563eb'; }}>
-                        Get Started <ArrowRight size={20} />
+                        onMouseOver={(e) => {
+                            e.currentTarget.style.transform = 'translateY(-2px)';
+                            e.currentTarget.style.boxShadow = '0 16px 36px -6px rgba(245, 158, 11, 0.65)';
+                        }}
+                        onMouseOut={(e) => {
+                            e.currentTarget.style.transform = 'translateY(0)';
+                            e.currentTarget.style.boxShadow = '0 12px 30px -6px rgba(245, 158, 11, 0.5)';
+                        }}>
+                        Get Started <ArrowRight size={19} />
                     </Link>
+
+                    <a href="#how-it-works" className="btn-secondary" style={{ borderRadius: '999px', padding: '0.95rem 1.85rem' }}>
+                        How It Works
+                    </a>
+                </div>
+
+                {/* Quick Trust Highlights */}
+                <div style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'center',
+                    gap: '1.5rem 2.5rem',
+                    marginTop: '2.75rem',
+                    color: '#a8a29e',
+                    fontSize: '0.9rem',
+                    fontWeight: '500'
+                }}>
+                    {['Real-Time Status Tracking', 'Role-Based Access Control', 'Confidential Submissions'].map((item) => (
+                        <div key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            <CheckCircle2 size={16} style={{ color: '#fbbf24' }} />
+                            <span>{item}</span>
+                        </div>
+                    ))}
                 </div>
 
                 {/* Disadvantages of Manual Process */}
-                <div style={{
-                    marginTop: '6rem',
+                <section style={{
+                    marginTop: '6.5rem',
                     width: '100%',
-                    maxWidth: '1000px',
+                    maxWidth: '1120px',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center'
                 }}>
+                    <span style={{
+                        fontSize: '0.8rem',
+                        fontWeight: '700',
+                        letterSpacing: '0.12em',
+                        textTransform: 'uppercase',
+                        color: '#fbbf24',
+                        marginBottom: '0.75rem'
+                    }}>
+                        The Problem
+                    </span>
                     <h2 style={{
-                        fontSize: '2.5rem',
+                        fontSize: 'clamp(1.85rem, 3.5vw, 2.5rem)',
                         fontWeight: '800',
-                        color: '#0f172a',
-                        marginBottom: '1.5rem',
+                        color: '#fafaf9',
+                        marginBottom: '1rem',
                         textAlign: 'center',
                         letterSpacing: '-0.025em'
                     }}>
-                        Why <span style={{ color: '#ef4444' }}>Manual</span> Processes Fail
+                        Why <span style={{ color: '#f87171' }}>Manual</span> Processes Fail
                     </h2>
                     <p style={{
-                        fontSize: '1.15rem',
-                        color: '#475569',
-                        maxWidth: '700px',
+                        fontSize: '1.08rem',
+                        color: '#a8a29e',
+                        maxWidth: '680px',
                         marginBottom: '3rem',
                         textAlign: 'center',
                         lineHeight: '1.6'
                     }}>
-                        Traditional methods of handling campus complaints are outdated and frustrating for everyone involved.
+                        Traditional methods of handling campus complaints are slow, opaque, and frustrating for both students and staff.
                     </p>
 
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(4, 1fr)',
-                        gap: '1.5rem',
-                        width: '100%',
-                        overflowX: 'auto',
-                        paddingBottom: '1rem'
-                    }}>
-                        {[
-                            { title: 'Wait Times', desc: 'Action is delayed across departments because issues pile up faster than paper can travel.', color: '#ef4444', bg: '#fef2f2', border: '#fca5a5' },
-                            { title: 'Black Box effect', desc: 'The moment a complaint is filed, it vanishes. Users have no idea when and if they will be heard.', color: '#f97316', bg: '#fff7ed', border: '#fdba74' },
-                            { title: 'Missing Documents', desc: 'Critical details, reports, and photos go missing when dealing with physical or messy inbox systems.', color: '#0ea5e9', bg: '#f0f9ff', border: '#7dd3fc' },
-                            { title: 'Admin Burnout', desc: 'Teams are overwhelmed manually tracking and delegating issues, reducing time spent actually solving them.', color: '#8b5cf6', bg: '#f5f3ff', border: '#c4b5fd' }
-                        ].map((item, idx) => (
-                            <div key={idx} style={{
-                                background: item.bg,
+                    <div className="intro-grid-4">
+                        {manualProblems.map((item, idx) => (
+                            <div key={idx} className="surface-card" style={{
                                 padding: '1.75rem 1.5rem',
-                                borderRadius: '1.25rem',
-                                borderTop: `4px solid ${item.color}`,
+                                borderTop: `3px solid ${item.accent}`,
                                 borderLeft: `1px solid ${item.border}`,
                                 borderRight: `1px solid ${item.border}`,
                                 borderBottom: `1px solid ${item.border}`,
                                 display: 'flex',
                                 flexDirection: 'column',
-                                transition: 'all 0.3s ease',
-                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                                textAlign: 'left',
                                 position: 'relative',
                                 overflow: 'hidden',
-                                minWidth: '220px',
                                 height: '100%'
-                            }}
-                                onMouseOver={(e) => { 
-                                    e.currentTarget.style.transform = 'translateY(-5px)'; 
-                                    e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)';
-                                }}
-                                onMouseOut={(e) => { 
-                                    e.currentTarget.style.transform = 'translateY(0)'; 
-                                    e.currentTarget.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)';
-                                }}>
-                                <div style={{ 
-                                    position: 'absolute', 
-                                    top: 0, right: 0, 
-                                    width: '120px', height: '120px', 
-                                    background: `radial-gradient(circle at top right, ${item.color}15, transparent 70%)`,
+                            }}>
+                                <div style={{
+                                    position: 'absolute',
+                                    top: 0,
+                                    right: 0,
+                                    width: '140px',
+                                    height: '140px',
+                                    background: `radial-gradient(circle at top right, ${item.glow}, transparent 70%)`,
                                     pointerEvents: 'none'
                                 }} />
-                                <h3 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#0f172a', marginBottom: '0.75rem', lineHeight: 1.2 }}>{item.title}</h3>
-                                <p style={{ color: '#475569', fontSize: '0.95rem', lineHeight: '1.5', margin: 0 }}>{item.desc}</p>
+                                <div style={{
+                                    width: '42px',
+                                    height: '42px',
+                                    borderRadius: '0.75rem',
+                                    background: item.glow,
+                                    border: `1px solid ${item.border}`,
+                                    color: item.accent,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    marginBottom: '1.25rem'
+                                }}>
+                                    <item.icon size={20} />
+                                </div>
+                                <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#fafaf9', marginBottom: '0.65rem', lineHeight: 1.25 }}>{item.title}</h3>
+                                <p style={{ color: '#a8a29e', fontSize: '0.94rem', lineHeight: '1.58', margin: 0 }}>{item.desc}</p>
                             </div>
                         ))}
                     </div>
-                </div>
+                </section>
 
                 {/* Why Use ResolveNow Section (Features) */}
-                <div style={{
-                    marginTop: '6rem',
+                <section style={{
+                    marginTop: '6.5rem',
                     width: '100%',
-                    maxWidth: '1000px',
+                    maxWidth: '1120px',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center'
                 }}>
+                    <span style={{
+                        fontSize: '0.8rem',
+                        fontWeight: '700',
+                        letterSpacing: '0.12em',
+                        textTransform: 'uppercase',
+                        color: '#fbbf24',
+                        marginBottom: '0.75rem'
+                    }}>
+                        Platform Capabilities
+                    </span>
                     <h2 style={{
-                        fontSize: '2.5rem',
+                        fontSize: 'clamp(1.85rem, 3.5vw, 2.5rem)',
                         fontWeight: '800',
-                        color: '#0f172a',
-                        marginBottom: '1.5rem',
+                        color: '#fafaf9',
+                        marginBottom: '1rem',
                         textAlign: 'center',
                         letterSpacing: '-0.025em'
                     }}>
-                        Why Use <span style={{ color: '#2563eb' }}>ResolveNow?</span>
+                        Why Use <span style={{ color: '#fbbf24' }}>ResolveNow?</span>
                     </h2>
                     <p style={{
-                        fontSize: '1.15rem',
-                        color: '#475569',
-                        maxWidth: '700px',
+                        fontSize: '1.08rem',
+                        color: '#a8a29e',
+                        maxWidth: '680px',
                         marginBottom: '3rem',
                         textAlign: 'center',
                         lineHeight: '1.6'
                     }}>
-                        We replace chaos with clarity, providing a dedicated digital platform to manage issues from submission to resolution.
+                        We replace chaos with clarity, providing a dedicated digital platform to manage campus issues from submission to resolution.
                     </p>
 
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(4, 1fr)',
-                        gap: '1.5rem',
-                        width: '100%',
-                        overflowX: 'auto',
-                        paddingBottom: '1rem'
-                    }}>
-                        {[
-                            { icon: Zap, title: 'Lightning Fast', desc: 'Submit complaints in seconds with an intuitive, seamless interface.' },
-                            { icon: ShieldCheck, title: 'Secure & Transparent', desc: 'Track your complaint status in real-time. Full transparency from start to finish.' },
-                            { icon: BarChart3, title: 'Powerful Dashboard', desc: 'Administrators get rich analytics overviews to manage and resolve issues at scale.' },
-                            { icon: ShieldCheck, title: 'Strict Privacy', desc: 'Your complaints are 100% confidential. Students cannot view or access issues submitted by others.' }
-                        ].map((feature, idx) => (
-                            <div key={idx} style={{
-                                background: 'rgba(255, 255, 255, 0.6)',
-                                backdropFilter: 'blur(12px)',
-                                padding: '2rem',
-                                borderRadius: '1.5rem',
+                    <div className="intro-grid-4">
+                        {features.map((feature, idx) => (
+                            <div key={idx} className="surface-card" style={{
+                                padding: '2rem 1.5rem',
+                                borderRadius: '1.25rem',
                                 textAlign: 'left',
-                                border: '1px solid rgba(255, 255, 255, 0.8)',
-                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)',
-                                minWidth: '220px',
+                                border: '1px solid rgba(251, 191, 36, 0.18)',
+                                display: 'flex',
+                                flexDirection: 'column',
                                 height: '100%'
                             }}>
-                                <div style={{ width: '48px', height: '48px', borderRadius: '1rem', background: 'rgba(37, 99, 235, 0.1)', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }}>
-                                    <feature.icon size={24} />
+                                <div style={{
+                                    width: '48px',
+                                    height: '48px',
+                                    borderRadius: '0.9rem',
+                                    background: 'rgba(245, 158, 11, 0.13)',
+                                    border: '1px solid rgba(251, 191, 36, 0.32)',
+                                    color: '#fbbf24',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    marginBottom: '1.35rem',
+                                    boxShadow: '0 0 20px rgba(245, 158, 11, 0.16)'
+                                }}>
+                                    <feature.icon size={23} />
                                 </div>
-                                <h3 style={{ fontSize: '1.25rem', fontWeight: '700', color: '#0f172a', marginBottom: '0.75rem' }}>{feature.title}</h3>
-                                <p style={{ color: '#64748b', lineHeight: '1.6' }}>{feature.desc}</p>
+                                <h3 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#fafaf9', marginBottom: '0.65rem' }}>{feature.title}</h3>
+                                <p style={{ color: '#a8a29e', fontSize: '0.94rem', lineHeight: '1.6', margin: 0 }}>{feature.desc}</p>
                             </div>
                         ))}
                     </div>
-                </div>
+                </section>
 
                 {/* How it Works Section */}
-                <div style={{
-                    marginTop: '6rem',
+                <section id="how-it-works" style={{
+                    marginTop: '6.5rem',
                     width: '100%',
-                    maxWidth: '1000px',
+                    maxWidth: '1120px',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center'
                 }}>
+                    <span style={{
+                        fontSize: '0.8rem',
+                        fontWeight: '700',
+                        letterSpacing: '0.12em',
+                        textTransform: 'uppercase',
+                        color: '#fbbf24',
+                        marginBottom: '0.75rem'
+                    }}>
+                        Simple Workflow
+                    </span>
                     <h2 style={{
-                        fontSize: '2.5rem',
+                        fontSize: 'clamp(1.85rem, 3.5vw, 2.5rem)',
                         fontWeight: '800',
-                        color: '#0f172a',
+                        color: '#fafaf9',
                         marginBottom: '3rem',
                         textAlign: 'center',
                         letterSpacing: '-0.025em'
                     }}>
-                        How <span style={{ color: '#2563eb' }}>ResolveNow</span> Works
+                        How <span style={{ color: '#fbbf24' }}>ResolveNow</span> Works
                     </h2>
 
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                        gap: '2rem',
-                        width: '100%'
-                    }}>
-                        {[
-                            { step: '1', title: 'Submit Issue', desc: 'Students log in and submit their complaints easily through the portal.' },
-                            { step: '2', title: 'Admin Review', desc: 'Administrators review the submitted issues and analyze them.' },
-                            { step: '3', title: 'Resolution', desc: 'Dedicated teams work on resolving the specific campus issues.' },
-                            { step: '4', title: 'Status Update', desc: 'Students get real-time updates when their issue is resolved.' }
-                        ].map((item, idx) => (
-                            <div key={idx} style={{
-                                background: 'rgba(255, 255, 255, 0.8)',
-                                backdropFilter: 'blur(12px)',
-                                padding: '2rem',
-                                borderRadius: '1.5rem',
+                    <div className="intro-grid-4">
+                        {steps.map((item, idx) => (
+                            <div key={idx} className="surface-card" style={{
+                                padding: '2rem 1.5rem',
+                                borderRadius: '1.25rem',
                                 textAlign: 'center',
-                                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)',
-                                border: '1px solid rgba(255, 255, 255, 1)',
+                                border: '1px solid rgba(251, 191, 36, 0.2)',
                                 display: 'flex',
                                 flexDirection: 'column',
                                 alignItems: 'center',
-                                transition: 'transform 0.2s ease',
-                            }}
-                                onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-5px)'; }}
-                                onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; }}>
+                                height: '100%'
+                            }}>
                                 <div style={{
-                                    width: '48px',
-                                    height: '48px',
+                                    width: '52px',
+                                    height: '52px',
                                     borderRadius: '50%',
-                                    background: '#eff6ff',
-                                    color: '#2563eb',
-                                    border: '2px solid #bfdbfe',
+                                    background: 'rgba(245, 158, 11, 0.14)',
+                                    color: '#fde68a',
+                                    border: '2px solid rgba(251, 191, 36, 0.45)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    fontSize: '1.25rem',
+                                    fontSize: '1.05rem',
                                     fontWeight: '800',
-                                    marginBottom: '1.25rem'
+                                    marginBottom: '1.25rem',
+                                    boxShadow: '0 0 22px rgba(245, 158, 11, 0.2)'
                                 }}>
                                     {item.step}
                                 </div>
-                                <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#0f172a', marginBottom: '0.75rem' }}>{item.title}</h3>
-                                <p style={{ color: '#64748b', fontSize: '0.95rem', lineHeight: '1.6' }}>{item.desc}</p>
+                                <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#fafaf9', marginBottom: '0.65rem' }}>{item.title}</h3>
+                                <p style={{ color: '#a8a29e', fontSize: '0.93rem', lineHeight: '1.6', margin: 0 }}>{item.desc}</p>
                             </div>
                         ))}
                     </div>
-                </div>
+                </section>
             </main>
 
             {/* Footer */}
             <footer style={{
-                background: '#0f172a',
-                color: '#94a3b8',
-                padding: '4rem 2rem 2rem 2rem',
+                background: '#050403',
+                color: '#a8a29e',
+                padding: '4rem 2rem 2rem',
                 marginTop: 'auto',
                 display: 'flex',
                 flexDirection: 'column',
-                alignItems: 'center'
+                alignItems: 'center',
+                borderTop: '1px solid rgba(251, 191, 36, 0.16)'
             }}>
                 <div style={{
                     display: 'flex',
@@ -386,42 +573,51 @@ const Introduction = () => {
                     justifyContent: 'space-between',
                     gap: '3rem',
                     width: '100%',
-                    maxWidth: '1000px',
+                    maxWidth: '1120px',
                     marginBottom: '3rem'
                 }}>
-                    <div style={{ flex: '1 1 250px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#ffffff', marginBottom: '1rem' }}>
-                            <ShieldCheck size={28} style={{ color: '#3b82f6' }} />
-                            <span style={{ fontSize: '1.25rem', fontWeight: '800', letterSpacing: '-0.025em' }}>ResolveNow</span>
+                    <div style={{ flex: '1 1 280px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#fafaf9', marginBottom: '1rem' }}>
+                            <ShieldCheck size={28} style={{ color: '#fbbf24' }} />
+                            <span style={{ fontSize: '1.25rem', fontWeight: '800', letterSpacing: '-0.025em' }}>
+                                Resolve<span style={{ color: '#fbbf24' }}>Now</span>
+                            </span>
                         </div>
-                        <p style={{ lineHeight: '1.6', fontSize: '0.95rem' }}>
-                            Making campus life better, one resolved issue at a time. Empowering students and administrators since 2026.
+                        <p style={{ lineHeight: '1.65', fontSize: '0.94rem', maxWidth: '340px' }}>
+                            Making campus life better, one resolved issue at a time. Empowering students and administrators with transparent digital workflows.
                         </p>
                     </div>
 
+                    <div style={{ flex: '0 1 160px' }}>
+                        <h4 style={{ color: '#fafaf9', fontWeight: '600', marginBottom: '1.15rem', fontSize: '0.95rem' }}>Platform</h4>
+                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.7rem', fontSize: '0.92rem' }}>
+                            <li><Link to="/role-selection" style={{ color: '#a8a29e', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => { e.currentTarget.style.color = '#fde68a'; }} onMouseOut={(e) => { e.currentTarget.style.color = '#a8a29e'; }}>Portal Sign In</Link></li>
+                            <li><a href="#how-it-works" style={{ color: '#a8a29e', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => { e.currentTarget.style.color = '#fde68a'; }} onMouseOut={(e) => { e.currentTarget.style.color = '#a8a29e'; }}>How It Works</a></li>
+                        </ul>
+                    </div>
 
-
-                    <div style={{ flex: '1 1 150px' }}>
-                        <h4 style={{ color: '#ffffff', fontWeight: '600', marginBottom: '1.25rem' }}>Legal</h4>
-                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                            <li><Link to="/privacy-policy" style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = '#94a3b8'}>Privacy Policy</Link></li>
-                            <li><Link to="/terms-of-service" style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = '#94a3b8'}>Terms of Service</Link></li>
-                            <li><Link to="/cookie-policy" style={{ color: '#94a3b8', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => e.target.style.color = '#ffffff'} onMouseOut={(e) => e.target.style.color = '#94a3b8'}>Cookie Policy</Link></li>
+                    <div style={{ flex: '0 1 160px' }}>
+                        <h4 style={{ color: '#fafaf9', fontWeight: '600', marginBottom: '1.15rem', fontSize: '0.95rem' }}>Legal</h4>
+                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.7rem', fontSize: '0.92rem' }}>
+                            <li><Link to="/privacy-policy" style={{ color: '#a8a29e', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => { e.currentTarget.style.color = '#fde68a'; }} onMouseOut={(e) => { e.currentTarget.style.color = '#a8a29e'; }}>Privacy Policy</Link></li>
+                            <li><Link to="/terms-of-service" style={{ color: '#a8a29e', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => { e.currentTarget.style.color = '#fde68a'; }} onMouseOut={(e) => { e.currentTarget.style.color = '#a8a29e'; }}>Terms of Service</Link></li>
+                            <li><Link to="/cookie-policy" style={{ color: '#a8a29e', textDecoration: 'none', transition: 'color 0.2s' }} onMouseOver={(e) => { e.currentTarget.style.color = '#fde68a'; }} onMouseOut={(e) => { e.currentTarget.style.color = '#a8a29e'; }}>Cookie Policy</Link></li>
                         </ul>
                     </div>
                 </div>
 
                 <div style={{
                     width: '100%',
-                    maxWidth: '1000px',
-                    borderTop: '1px solid rgba(255,255,255,0.1)',
-                    paddingTop: '2rem',
+                    maxWidth: '1120px',
+                    borderTop: '1px solid rgba(168, 162, 158, 0.14)',
+                    paddingTop: '1.75rem',
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     flexWrap: 'wrap',
                     gap: '1rem',
-                    fontSize: '0.875rem'
+                    fontSize: '0.86rem',
+                    color: '#78716c'
                 }}>
                     <p>&copy; {new Date().getFullYear()} ResolveNow. All rights reserved.</p>
                 </div>

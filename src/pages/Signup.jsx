@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Mail, Lock, UserPlus, Shield, Eye, EyeOff } from 'lucide-react';
+import { User, Mail, Lock, UserPlus, Shield, Eye, EyeOff, AlertCircle, ArrowLeft } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { setDoc, doc, collection, query, where, getDocs } from "firebase/firestore";
@@ -9,7 +9,6 @@ import './../index.css';
 const Signup = ({ role = "student" }) => {
     const navigate = useNavigate();
     const isAdmin = role === 'admin';
-    const accentColor = isAdmin ? '#0f172a' : 'var(--accent-hover)';
 
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
@@ -20,26 +19,6 @@ const Signup = ({ role = "student" }) => {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
-
-    // Custom button style for admin if needed to match dark theme, otherwise use primary
-    const adminBtnStyle = {
-        width: '100%',
-        padding: '0.75rem 1.5rem',
-        borderRadius: '0.75rem',
-        border: 'none',
-        background: '#0f172a',
-        color: 'white',
-        fontWeight: '600',
-        fontSize: '1rem',
-        cursor: 'pointer',
-        transition: 'all 0.3s ease',
-        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.2)',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: '0.5rem',
-        marginTop: '1rem'
-    };
 
     const handleSignup = async (e) => {
         e.preventDefault();
@@ -103,23 +82,55 @@ const Signup = ({ role = "student" }) => {
     };
 
     return (
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '1rem' }}>
-            <div className="glass-panel" style={{ width: '100%', maxWidth: '400px', padding: '2.5rem 2rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '1.5rem 1rem', background: 'var(--bg-gradient)' }}>
+            <div className="glass-panel" style={{ width: '100%', maxWidth: '420px', padding: '2.5rem 2rem' }}>
                 <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem', color: accentColor }}>
-                        {isAdmin ? <Shield size={48} /> : <UserPlus size={48} />}
+                    <div style={{
+                        width: '64px',
+                        height: '64px',
+                        margin: '0 auto 1.1rem',
+                        borderRadius: '1.15rem',
+                        background: isAdmin ? 'rgba(245, 158, 11, 0.14)' : 'var(--accent-gradient)',
+                        border: isAdmin ? '1px solid rgba(251, 191, 36, 0.45)' : '1px solid rgba(253, 230, 138, 0.45)',
+                        color: isAdmin ? 'var(--accent-light)' : '#140e02',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        boxShadow: '0 0 28px rgba(245, 158, 11, 0.25)'
+                    }}>
+                        {isAdmin ? <Shield size={30} /> : <UserPlus size={30} />}
                     </div>
-                    <h1 style={{ fontSize: '1.875rem', fontWeight: '700', marginBottom: '0.5rem', color: accentColor }}>
+
+                    <span style={{
+                        display: 'inline-block',
+                        fontSize: '0.75rem',
+                        fontWeight: '700',
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                        color: 'var(--accent-primary)',
+                        marginBottom: '0.4rem'
+                    }}>
+                        {isAdmin ? 'Administrator Onboarding' : 'Create Student Account'}
+                    </span>
+
+                    <h1 style={{ fontSize: '1.75rem', fontWeight: '800', marginBottom: '0.45rem', color: 'var(--text-primary)', letterSpacing: '-0.025em' }}>
                         {isAdmin ? 'Admin Registration' : 'Student Registration'}
                     </h1>
-                    <p style={{ color: 'var(--text-secondary)' }}>{isAdmin ? 'Register to manage the portal' : 'Join us to submit your complaints'}</p>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
+                        {isAdmin ? 'Register to manage the portal' : 'Join ResolveNow to submit your complaints'}
+                    </p>
                 </div>
 
-                {error && <div style={{ color: 'red', textAlign: 'center', marginBottom: '1rem' }}>{error}</div>}
+                {error && (
+                    <div className="alert-error">
+                        <AlertCircle size={18} style={{ flexShrink: 0 }} />
+                        <span>{error}</span>
+                    </div>
+                )}
 
-                <form style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }} onSubmit={handleSignup}>
+                <form style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }} onSubmit={handleSignup}>
                     <div style={{ position: 'relative' }}>
-                        <User className="input-icon" size={20} />
+                        <User className="input-icon" size={19} />
                         <input
                             type="text"
                             placeholder="Full Name"
@@ -131,7 +142,7 @@ const Signup = ({ role = "student" }) => {
                     </div>
 
                     <div style={{ position: 'relative' }}>
-                        <Mail className="input-icon" size={20} />
+                        <Mail className="input-icon" size={19} />
                         <input
                             type="email"
                             placeholder="Email address"
@@ -144,7 +155,7 @@ const Signup = ({ role = "student" }) => {
 
                     {isAdmin && (
                         <div style={{ position: 'relative' }}>
-                            <Shield className="input-icon" size={20} />
+                            <Shield className="input-icon" size={19} />
                             <input
                                 type="text"
                                 placeholder="Admin Invitation Code"
@@ -157,12 +168,12 @@ const Signup = ({ role = "student" }) => {
                     )}
 
                     <div style={{ position: 'relative' }}>
-                        <Lock className="input-icon" size={20} />
+                        <Lock className="input-icon" size={19} />
                         <input
                             type={showPassword ? "text" : "password"}
                             placeholder="Password"
                             className="input-field"
-                            style={{ paddingRight: '2.5rem' }}
+                            style={{ paddingRight: '2.75rem' }}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             required
@@ -173,7 +184,7 @@ const Signup = ({ role = "student" }) => {
                             aria-label={showPassword ? "Hide password" : "Show password"}
                             style={{
                                 position: 'absolute',
-                                right: '0.75rem',
+                                right: '0.8rem',
                                 top: '50%',
                                 transform: 'translateY(-50%)',
                                 background: 'none',
@@ -183,20 +194,20 @@ const Signup = ({ role = "student" }) => {
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                padding: 0
+                                padding: '0.2rem'
                             }}
                         >
-                            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                            {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                         </button>
                     </div>
 
                     <div style={{ position: 'relative' }}>
-                        <Lock className="input-icon" size={20} />
+                        <Lock className="input-icon" size={19} />
                         <input
                             type={showConfirmPassword ? "text" : "password"}
                             placeholder="Confirm Password"
                             className="input-field"
-                            style={{ paddingRight: '2.5rem' }}
+                            style={{ paddingRight: '2.75rem' }}
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
                             required
@@ -207,7 +218,7 @@ const Signup = ({ role = "student" }) => {
                             aria-label={showConfirmPassword ? "Hide password" : "Show password"}
                             style={{
                                 position: 'absolute',
-                                right: '0.75rem',
+                                right: '0.8rem',
                                 top: '50%',
                                 transform: 'translateY(-50%)',
                                 background: 'none',
@@ -217,26 +228,53 @@ const Signup = ({ role = "student" }) => {
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                padding: 0
+                                padding: '0.2rem'
                             }}
                         >
-                            {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                            {showConfirmPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                         </button>
                     </div>
 
-                    <button type="submit" disabled={loading} className={isAdmin ? '' : 'btn-primary'} style={isAdmin ? adminBtnStyle : { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem', marginTop: '1rem' }}>
-                        <UserPlus size={20} />
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className="btn-primary"
+                        style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem', marginTop: '0.6rem' }}
+                    >
+                        <UserPlus size={19} />
                         <span>{loading ? 'Signing Up...' : 'Sign Up'}</span>
                     </button>
 
-                    <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-                        <Link to="/role-selection" style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', textDecoration: 'none' }}>← Back to Role Selection</Link>
+                    <div style={{ textAlign: 'center', marginTop: '0.65rem' }}>
+                        <Link to="/role-selection" style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.4rem',
+                            color: 'var(--text-secondary)',
+                            fontSize: '0.875rem',
+                            textDecoration: 'none',
+                            transition: 'color 0.2s'
+                        }}
+                            onMouseOver={(e) => { e.currentTarget.style.color = 'var(--accent-light)'; }}
+                            onMouseOut={(e) => { e.currentTarget.style.color = 'var(--text-secondary)'; }}>
+                            <ArrowLeft size={15} /> Back to Role Selection
+                        </Link>
                     </div>
                 </form>
 
-                <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
-                    Already have an account? <Link to={isAdmin ? '/admin/login' : '/student/login'} className="link" style={{ fontWeight: '600', color: isAdmin ? '#0f172a' : '' }}>Login</Link>
-                </p>
+                <div style={{
+                    textAlign: 'center',
+                    marginTop: '1.5rem',
+                    paddingTop: '1.25rem',
+                    borderTop: '1px solid rgba(168, 162, 158, 0.14)',
+                    fontSize: '0.875rem',
+                    color: 'var(--text-secondary)'
+                }}>
+                    Already have an account?{' '}
+                    <Link to={isAdmin ? '/admin/login' : '/student/login'} className="link" style={{ fontWeight: '600' }}>
+                        Login
+                    </Link>
+                </div>
             </div>
         </div>
     );

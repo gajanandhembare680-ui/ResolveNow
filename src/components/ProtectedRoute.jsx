@@ -42,8 +42,9 @@ const ProtectedRoute = ({ children, allowedRole }) => {
 
     if (loading) {
         return (
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>
-                <p>Loading...</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', background: 'var(--bg-gradient)', color: 'var(--text-secondary)' }}>
+                <div className="sky-spinner"></div>
+                <p style={{ fontSize: '0.95rem', fontWeight: '500', letterSpacing: '0.02em' }}>Verifying session...</p>
             </div>
         );
     }
