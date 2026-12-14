@@ -90,13 +90,13 @@ const Signup = ({ role = "student" }) => {
                         height: '64px',
                         margin: '0 auto 1.1rem',
                         borderRadius: '1.15rem',
-                        background: isAdmin ? 'rgba(245, 158, 11, 0.14)' : 'var(--accent-gradient)',
-                        border: isAdmin ? '1px solid rgba(251, 191, 36, 0.45)' : '1px solid rgba(253, 230, 138, 0.45)',
-                        color: isAdmin ? 'var(--accent-light)' : '#140e02',
+                        background: isAdmin ? 'rgba(249, 115, 22, 0.14)' : 'var(--accent-gradient)',
+                        border: isAdmin ? '1px solid rgba(251, 146, 60, 0.45)' : '1px solid rgba(254, 215, 170, 0.45)',
+                        color: isAdmin ? 'var(--accent-light)' : '#1a0a02',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        boxShadow: '0 0 28px rgba(245, 158, 11, 0.25)'
+                        boxShadow: '0 0 28px rgba(249, 115, 22, 0.25)'
                     }}>
                         {isAdmin ? <Shield size={30} /> : <UserPlus size={30} />}
                     </div>
@@ -266,7 +266,7 @@ const Signup = ({ role = "student" }) => {
                     textAlign: 'center',
                     marginTop: '1.5rem',
                     paddingTop: '1.25rem',
-                    borderTop: '1px solid rgba(168, 162, 158, 0.14)',
+                    borderTop: '1px solid rgba(148, 163, 184, 0.14)',
                     fontSize: '0.875rem',
                     color: 'var(--text-secondary)'
                 }}>

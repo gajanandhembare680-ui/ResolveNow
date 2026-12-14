@@ -3,40 +3,40 @@
 :root {
   color-scheme: dark;
 
-  /* Core Obsidian & Amber Gold Palette */
-  --bg-void: #070605;
-  --bg-primary: #090807;
-  --bg-surface: #14110e;
-  --bg-surface-elevated: #1c1711;
+  /* Core Abyssal Slate & Coral Palette */
+  --bg-void: #070a10;
+  --bg-primary: #090d14;
+  --bg-surface: #131924;
+  --bg-surface-elevated: #1a2231;
   --bg-gradient:
-    radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.14) 0%, transparent 40%),
-    radial-gradient(circle at 88% 85%, rgba(217, 119, 6, 0.11) 0%, transparent 44%),
-    linear-gradient(160deg, #070605 0%, #0b0907 55%, #15120c 100%);
+    radial-gradient(circle at 15% 10%, rgba(251, 146, 60, 0.15) 0%, transparent 42%),
+    radial-gradient(circle at 85% 75%, rgba(234, 88, 12, 0.11) 0%, transparent 45%),
+    linear-gradient(160deg, #070a10 0%, #0b1019 55%, #131822 100%);
 
   /* Glass & Borders */
-  --glass-bg: rgba(20, 17, 13, 0.8);
-  --glass-bg-strong: rgba(22, 18, 13, 0.94);
-  --glass-border: rgba(251, 191, 36, 0.2);
-  --border-subtle: rgba(168, 162, 158, 0.15);
-  --border-sky: rgba(251, 191, 36, 0.4);
+  --glass-bg: rgba(19, 25, 36, 0.82);
+  --glass-bg-strong: rgba(20, 26, 38, 0.94);
+  --glass-border: rgba(251, 146, 60, 0.22);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-sky: rgba(251, 146, 60, 0.42);
   --glass-shadow:
     0 20px 50px -12px rgba(0, 0, 0, 0.82),
-    0 0 28px -8px rgba(245, 158, 11, 0.12),
-    inset 0 1px 0 rgba(253, 230, 138, 0.08);
+    0 0 28px -8px rgba(249, 115, 22, 0.12),
+    inset 0 1px 0 rgba(254, 215, 170, 0.08);
 
   /* Typography */
-  --text-primary: #fafaf9;
-  --text-secondary: #a8a29e;
-  --text-muted: #78716c;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
 
-  /* Amber Gold Accents */
-  --accent-light: #fde68a;
-  --accent-primary: #fbbf24;
-  --accent-hover: #f59e0b;
-  --accent-deep: #d97706;
-  --accent-gradient: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #fde68a 0%, #fbbf24 100%);
-  --accent-glow: 0 10px 28px -6px rgba(245, 158, 11, 0.45);
+  /* Coral Accents */
+  --accent-light: #fed7aa;
+  --accent-primary: #fb923c;
+  --accent-hover: #f97316;
+  --accent-deep: #ea580c;
+  --accent-gradient: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #fed7aa 0%, #fb923c 100%);
+  --accent-glow: 0 10px 28px -6px rgba(249, 115, 22, 0.45);
 
   /* Semantic Status */
   --error: #f87171;
@@ -73,7 +73,7 @@ body {
 }
 
 ::selection {
-  background: rgba(251, 191, 36, 0.3);
+  background: rgba(251, 146, 60, 0.3);
   color: #ffffff;
 }
 
@@ -84,16 +84,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #090807;
+  background: #070a10;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(251, 191, 36, 0.28);
+  background: rgba(251, 146, 60, 0.28);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(251, 191, 36, 0.48);
+  background: rgba(251, 146, 60, 0.48);
 }
 
 /* --- Core Surface & Glass Components --- */
@@ -107,7 +107,7 @@ body {
 }
 
 .surface-card {
-  background: rgba(20, 17, 13, 0.78);
+  background: rgba(19, 25, 36, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
@@ -121,8 +121,8 @@ body {
 .surface-card:hover {
   transform: translateY(-3px);
   border-color: var(--border-sky);
-  background: rgba(28, 23, 17, 0.9);
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.78), 0 0 20px -6px rgba(245, 158, 11, 0.22);
+  background: rgba(26, 34, 49, 0.9);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.78), 0 0 20px -6px rgba(249, 115, 22, 0.22);
 }
 
 /* --- Inputs & Selects --- */
@@ -130,8 +130,8 @@ body {
   width: 100%;
   padding: 0.8rem 1rem 0.8rem 2.65rem;
   border-radius: 0.75rem;
-  border: 1px solid rgba(168, 162, 158, 0.2);
-  background: rgba(12, 10, 8, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(10, 14, 22, 0.88);
   color: var(--text-primary);
   font-size: 0.95rem;
   font-family: inherit;
@@ -144,26 +144,26 @@ body {
 }
 
 .input-field:hover {
-  border-color: rgba(251, 191, 36, 0.38);
+  border-color: rgba(251, 146, 60, 0.38);
 }
 
 .input-field:focus {
-  background: rgba(18, 15, 11, 0.98);
+  background: rgba(14, 19, 29, 0.98);
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18);
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.18);
 }
 
 .input-field option,
 select.dark-select option {
-  background-color: #14110e;
-  color: #fafaf9;
+  background-color: #131924;
+  color: #f8fafc;
 }
 
 .dark-select {
   padding: 0.75rem 1rem;
   border-radius: 0.65rem;
-  border: 1px solid rgba(168, 162, 158, 0.2);
-  background: rgba(12, 10, 8, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(10, 14, 22, 0.9);
   color: var(--text-primary);
   font-size: 0.9rem;
   font-family: inherit;
@@ -173,12 +173,12 @@ select.dark-select option {
 }
 
 .dark-select:hover {
-  border-color: rgba(251, 191, 36, 0.38);
+  border-color: rgba(251, 146, 60, 0.38);
 }
 
 .dark-select:focus {
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16);
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.16);
 }
 
 .input-icon {
@@ -196,9 +196,9 @@ select.dark-select option {
   width: 100%;
   padding: 0.8rem 1.5rem;
   border-radius: 0.75rem;
-  border: 1px solid rgba(253, 230, 138, 0.35);
+  border: 1px solid rgba(254, 215, 170, 0.35);
   background: var(--accent-gradient);
-  color: #140e02;
+  color: #1a0a02;
   font-weight: 700;
   font-size: 0.98rem;
   font-family: inherit;
@@ -210,7 +210,7 @@ select.dark-select option {
 .btn-primary:hover:not(:disabled) {
   background: var(--accent-gradient-hover);
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px -6px rgba(245, 158, 11, 0.55);
+  box-shadow: 0 14px 32px -6px rgba(249, 115, 22, 0.55);
 }
 
 .btn-primary:active:not(:disabled) {
@@ -229,8 +229,8 @@ select.dark-select option {
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
   border-radius: 0.75rem;
-  border: 1px solid rgba(251, 191, 36, 0.32);
-  background: rgba(245, 158, 11, 0.09);
+  border: 1px solid rgba(251, 146, 60, 0.32);
+  background: rgba(249, 115, 22, 0.09);
   color: var(--accent-light);
   font-weight: 600;
   font-size: 0.95rem;
@@ -240,7 +240,7 @@ select.dark-select option {
 }
 
 .btn-secondary:hover {
-  background: rgba(245, 158, 11, 0.18);
+  background: rgba(249, 115, 22, 0.18);
   border-color: var(--accent-primary);
   color: #ffffff;
   transform: translateY(-2px);
@@ -293,13 +293,13 @@ select.dark-select option {
 
 .nav-pill:hover {
   color: var(--text-primary);
-  background: rgba(245, 158, 11, 0.08);
+  background: rgba(249, 115, 22, 0.08);
 }
 
 .nav-pill.active {
-  background: rgba(245, 158, 11, 0.14);
+  background: rgba(249, 115, 22, 0.14);
   color: var(--accent-light);
-  border-color: rgba(251, 191, 36, 0.3);
+  border-color: rgba(251, 146, 60, 0.3);
   font-weight: 600;
   box-shadow: inset 3px 0 0 var(--accent-primary);
 }
@@ -363,7 +363,7 @@ select.dark-select option {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 3px solid rgba(251, 191, 36, 0.18);
+  border: 3px solid rgba(251, 146, 60, 0.18);
   border-top-color: var(--accent-primary);
   animation: spin 0.8s linear infinite;
 }
@@ -392,7 +392,7 @@ select.dark-select option {
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     margin: 1rem !important;
     width: 260px !important;
-    background: rgba(14, 12, 9, 0.97) !important;
+    background: rgba(12, 17, 25, 0.97) !important;
   }
 
   .dashboard-sidebar.open {
@@ -412,10 +412,10 @@ select.dark-select option {
     left: 0;
     right: 0;
     height: 4rem;
-    background: rgba(10, 9, 7, 0.92);
+    background: rgba(9, 13, 20, 0.92);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(251, 191, 36, 0.18);
+    border-bottom: 1px solid rgba(251, 146, 60, 0.18);
     align-items: center;
     justify-content: space-between;
     padding: 0 1.5rem;
@@ -427,7 +427,7 @@ select.dark-select option {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(7, 6, 5, 0.76);
+    background: rgba(7, 10, 16, 0.76);
     z-index: 45;
     backdrop-filter: blur(4px);
     opacity: 0;
@@ -443,8 +443,8 @@ select.dark-select option {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(245, 158, 11, 0.1);
-    border: 1px solid rgba(251, 191, 36, 0.28);
+    background: rgba(249, 115, 22, 0.1);
+    border: 1px solid rgba(251, 146, 60, 0.28);
     border-radius: 0.6rem;
     padding: 0.45rem;
     cursor: pointer;
@@ -453,7 +453,7 @@ select.dark-select option {
   }
 
   .mobile-toggle:hover {
-    background: rgba(245, 158, 11, 0.2);
+    background: rgba(249, 115, 22, 0.2);
   }
 
   .desktop-header-title {

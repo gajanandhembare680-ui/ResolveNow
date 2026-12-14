@@ -51,8 +51,8 @@ const RoleSelection = () => {
                     display: 'inline-block',
                     padding: '0.35rem 0.9rem',
                     borderRadius: '999px',
-                    background: 'rgba(245, 158, 11, 0.12)',
-                    border: '1px solid rgba(251, 191, 36, 0.3)',
+                    background: 'rgba(249, 115, 22, 0.13)',
+                    border: '1px solid rgba(251, 146, 60, 0.3)',
                     color: 'var(--accent-light)',
                     fontSize: '0.78rem',
                     fontWeight: '700',
@@ -79,18 +79,18 @@ const RoleSelection = () => {
                         gap: '0.9rem',
                         padding: '2rem 1.5rem',
                         textDecoration: 'none',
-                        border: '1px solid rgba(251, 191, 36, 0.24)'
+                        border: '1px solid rgba(251, 146, 60, 0.24)'
                     }}>
                         <div style={{
                             width: '64px',
                             height: '64px',
                             borderRadius: '50%',
                             background: 'var(--accent-gradient)',
-                            color: '#140e02',
+                            color: '#1a0a02',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            boxShadow: '0 0 26px rgba(245, 158, 11, 0.4)'
+                            boxShadow: '0 0 26px rgba(249, 115, 22, 0.4)'
                         }}>
                             <User size={30} />
                         </div>
@@ -119,19 +119,19 @@ const RoleSelection = () => {
                         gap: '0.9rem',
                         padding: '2rem 1.5rem',
                         textDecoration: 'none',
-                        border: '1px solid rgba(251, 191, 36, 0.24)'
+                        border: '1px solid rgba(251, 146, 60, 0.24)'
                     }}>
                         <div style={{
                             width: '64px',
                             height: '64px',
                             borderRadius: '50%',
-                            background: 'rgba(245, 158, 11, 0.14)',
-                            border: '2px solid rgba(251, 191, 36, 0.5)',
+                            background: 'rgba(249, 115, 22, 0.14)',
+                            border: '2px solid rgba(251, 146, 60, 0.5)',
                             color: 'var(--accent-light)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            boxShadow: '0 0 24px rgba(245, 158, 11, 0.2)'
+                            boxShadow: '0 0 24px rgba(249, 115, 22, 0.2)'
                         }}>
                             <Shield size={30} />
                         </div>

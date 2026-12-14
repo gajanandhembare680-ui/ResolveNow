@@ -244,13 +244,13 @@ const AdminDashboard = () => {
             </div>
 
             <aside className={`glass-panel dashboard-sidebar ${isSidebarOpen ? 'open' : ''}`} style={{ width: '265px', margin: '1rem', padding: '1.5rem', display: 'flex', flexDirection: 'column', borderRadius: '1.25rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2.25rem', paddingBottom: '1.25rem', borderBottom: '1px solid rgba(251, 191, 36, 0.16)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2.25rem', paddingBottom: '1.25rem', borderBottom: '1px solid rgba(251, 146, 60, 0.16)' }}>
                     <div style={{
                         width: '38px',
                         height: '38px',
                         borderRadius: '0.75rem',
-                        background: 'rgba(245, 158, 11, 0.14)',
-                        border: '1px solid rgba(251, 191, 36, 0.35)',
+                        background: 'rgba(249, 115, 22, 0.14)',
+                        border: '1px solid rgba(251, 146, 60, 0.35)',
                         color: 'var(--accent-primary)',
                         display: 'flex',
                         alignItems: 'center',
@@ -281,7 +281,7 @@ const AdminDashboard = () => {
                                 fontWeight: '700',
                                 padding: '0.15rem 0.55rem',
                                 borderRadius: '999px',
-                                background: 'rgba(245, 158, 11, 0.18)',
+                                background: 'rgba(249, 115, 22, 0.18)',
                                 color: 'var(--accent-light)'
                             }}>
                                 {actionComplaints.length}
@@ -312,8 +312,8 @@ const AdminDashboard = () => {
                                 fontWeight: '700',
                                 padding: '0.15rem 0.55rem',
                                 borderRadius: '999px',
-                                background: 'rgba(168, 162, 158, 0.14)',
-                                color: '#d6d3d1'
+                                background: 'rgba(148, 163, 184, 0.14)',
+                                color: '#cbd5e1'
                             }}>
                                 {usersList.length}
                             </span>
@@ -321,15 +321,15 @@ const AdminDashboard = () => {
                     </a>
                 </nav>
 
-                <div style={{ marginTop: 'auto', paddingTop: '1.25rem', borderTop: '1px solid rgba(168, 162, 158, 0.15)', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                <div style={{ marginTop: 'auto', paddingTop: '1.25rem', borderTop: '1px solid rgba(148, 163, 184, 0.15)', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                     <div className="user-profile-badge" style={{
                         display: 'flex',
                         alignItems: 'center',
                         gap: '0.75rem',
                         padding: '0.6rem 0.75rem',
                         borderRadius: '0.85rem',
-                        background: 'rgba(12, 10, 8, 0.72)',
-                        border: '1px solid rgba(251, 191, 36, 0.2)'
+                        background: 'rgba(10, 14, 22, 0.72)',
+                        border: '1px solid rgba(251, 146, 60, 0.2)'
                     }}>
                         <div style={{
                             width: '36px',
@@ -339,7 +339,7 @@ const AdminDashboard = () => {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            color: '#140e02'
+                            color: '#1a0a02'
                         }}>
                             <User size={18} />
                         </div>
@@ -401,13 +401,13 @@ const AdminDashboard = () => {
                                 <p>Loading action queue...</p>
                             </div>
                         ) : actionComplaints.length === 0 ? (
-                            <div className="glass-panel" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)', minHeight: '380px', borderStyle: 'dashed', borderColor: 'rgba(251, 191, 36, 0.28)' }}>
+                            <div className="glass-panel" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)', minHeight: '380px', borderStyle: 'dashed', borderColor: 'rgba(251, 146, 60, 0.28)' }}>
                                 <div style={{
                                     width: '76px',
                                     height: '76px',
                                     borderRadius: '50%',
-                                    background: 'rgba(245, 158, 11, 0.12)',
-                                    border: '1px solid rgba(251, 191, 36, 0.28)',
+                                    background: 'rgba(249, 115, 22, 0.12)',
+                                    border: '1px solid rgba(251, 146, 60, 0.28)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -462,16 +462,16 @@ const AdminDashboard = () => {
                                             </div>
 
                                             <div style={{ marginBottom: '1.1rem', flex: 1 }}>
-                                                <h4 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#fafaf9', marginBottom: '0.45rem', lineHeight: 1.35 }}>{complaint.title}</h4>
+                                                <h4 style={{ fontSize: '1.05rem', fontWeight: '700', color: '#f8fafc', marginBottom: '0.45rem', lineHeight: 1.35 }}>{complaint.title}</h4>
                                                 {isExpanded && (
                                                     <div style={{
                                                         padding: '0.85rem',
-                                                        background: 'rgba(12, 10, 8, 0.78)',
+                                                        background: 'rgba(10, 14, 22, 0.78)',
                                                         borderRadius: '0.65rem',
                                                         marginTop: '0.75rem',
-                                                        border: '1px solid rgba(251, 191, 36, 0.18)'
+                                                        border: '1px solid rgba(251, 146, 60, 0.18)'
                                                     }}>
-                                                        <p style={{ color: '#d6d3d1', fontSize: '0.92rem', lineHeight: 1.6, margin: 0 }}>{complaint.description || complaint.issue}</p>
+                                                        <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.6, margin: 0 }}>{complaint.description || complaint.issue}</p>
                                                     </div>
                                                 )}
                                             </div>
@@ -495,7 +495,7 @@ const AdminDashboard = () => {
                                                                 padding: '0.7rem',
                                                                 borderRadius: '0.7rem',
                                                                 background: 'var(--accent-gradient)',
-                                                                color: '#140e02',
+                                                                color: '#1a0a02',
                                                                 border: 'none',
                                                                 fontWeight: '700',
                                                                 fontSize: '0.9rem',
@@ -632,7 +632,7 @@ const AdminDashboard = () => {
                         </header>
 
                         <div className="stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(195px, 1fr))', gap: '1rem' }}>
-                            <StatCard title="Total" count={totalComplaints} icon={<BarChart3 size={24} />} color="#fbbf24" bg="rgba(245, 158, 11, 0.14)" border="rgba(251, 191, 36, 0.32)" />
+                            <StatCard title="Total" count={totalComplaints} icon={<BarChart3 size={24} />} color="#fb923c" bg="rgba(249, 115, 22, 0.14)" border="rgba(251, 146, 60, 0.32)" />
                             <StatCard title="Pending" count={pendingComplaints.length} icon={<Clock size={24} />} color="#fbbf24" bg="rgba(245, 158, 11, 0.14)" border="rgba(251, 191, 36, 0.32)" />
                             <StatCard title="Accepted" count={acceptedComplaints.length} icon={<Check size={24} />} color="#7dd3fc" bg="rgba(14, 165, 233, 0.16)" border="rgba(56, 189, 248, 0.35)" />
                             <StatCard title="Rejected" count={rejectedComplaints.length} icon={<XCircle size={24} />} color="#f87171" bg="rgba(239, 68, 68, 0.14)" border="rgba(248, 113, 113, 0.32)" />
@@ -646,9 +646,9 @@ const AdminDashboard = () => {
                                     color: 'var(--accent-light)',
                                     fontWeight: '600',
                                     padding: '0.35rem 0.95rem',
-                                    background: 'rgba(245, 158, 11, 0.12)',
+                                    background: 'rgba(249, 115, 22, 0.12)',
                                     borderRadius: '999px',
-                                    border: '1px solid rgba(251, 191, 36, 0.28)'
+                                    border: '1px solid rgba(251, 146, 60, 0.28)'
                                 }}>
                                     Total: {filteredHistoryComplaints.length} entries
                                 </span>
@@ -659,17 +659,17 @@ const AdminDashboard = () => {
                                 flexWrap: 'wrap',
                                 gap: '0.85rem',
                                 marginBottom: '1.75rem',
-                                background: 'rgba(12, 10, 8, 0.65)',
+                                background: 'rgba(10, 14, 22, 0.65)',
                                 padding: '1rem',
                                 borderRadius: '0.85rem',
-                                border: '1px solid rgba(251, 191, 36, 0.16)'
+                                border: '1px solid rgba(251, 146, 60, 0.16)'
                             }}>
                                 <div style={{
                                     flex: '1 1 220px',
                                     display: 'flex',
                                     alignItems: 'center',
-                                    background: 'rgba(14, 12, 9, 0.92)',
-                                    border: '1px solid rgba(168, 162, 158, 0.2)',
+                                    background: 'rgba(10, 14, 22, 0.92)',
+                                    border: '1px solid rgba(148, 163, 184, 0.2)',
                                     borderRadius: '0.65rem',
                                     padding: '0 0.85rem'
                                 }}>
@@ -755,12 +755,12 @@ const AdminDashboard = () => {
                                                     {isExpanded && (
                                                         <div style={{
                                                             padding: '0.85rem 1rem',
-                                                            background: 'rgba(12, 10, 8, 0.78)',
+                                                            background: 'rgba(10, 14, 22, 0.78)',
                                                             borderRadius: '0.65rem',
                                                             marginTop: '0.9rem',
-                                                            border: '1px solid rgba(251, 191, 36, 0.18)'
+                                                            border: '1px solid rgba(251, 146, 60, 0.18)'
                                                         }}>
-                                                            <p style={{ color: '#d6d3d1', fontSize: '0.92rem', lineHeight: 1.6, margin: 0 }}>{complaint.description || complaint.issue}</p>
+                                                            <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.6, margin: 0 }}>{complaint.description || complaint.issue}</p>
                                                         </div>
                                                     )}
                                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.75rem', color: 'var(--accent-primary)', fontSize: '0.82rem', fontWeight: '600' }}>
@@ -823,9 +823,9 @@ const AdminDashboard = () => {
                                     color: 'var(--accent-light)',
                                     fontWeight: '600',
                                     padding: '0.35rem 0.95rem',
-                                    background: 'rgba(245, 158, 11, 0.12)',
+                                    background: 'rgba(249, 115, 22, 0.12)',
                                     borderRadius: '999px',
-                                    border: '1px solid rgba(251, 191, 36, 0.28)'
+                                    border: '1px solid rgba(251, 146, 60, 0.28)'
                                 }}>
                                     Total: {usersList.length} users
                                 </span>
@@ -845,8 +845,8 @@ const AdminDashboard = () => {
                                                     width: '44px',
                                                     height: '44px',
                                                     borderRadius: '50%',
-                                                    background: 'rgba(245, 158, 11, 0.14)',
-                                                    border: '1px solid rgba(251, 191, 36, 0.34)',
+                                                    background: 'rgba(249, 115, 22, 0.14)',
+                                                    border: '1px solid rgba(251, 146, 60, 0.34)',
                                                     color: 'var(--accent-light)',
                                                     display: 'flex',
                                                     alignItems: 'center',
@@ -865,11 +865,11 @@ const AdminDashboard = () => {
                                                         <span style={{
                                                             textTransform: 'capitalize',
                                                             color: 'var(--accent-light)',
-                                                            background: 'rgba(245, 158, 11, 0.12)',
+                                                            background: 'rgba(249, 115, 22, 0.12)',
                                                             padding: '0.12rem 0.55rem',
                                                             borderRadius: '999px',
                                                             fontSize: '0.78rem',
-                                                            border: '1px solid rgba(251, 191, 36, 0.28)'
+                                                            border: '1px solid rgba(251, 146, 60, 0.28)'
                                                         }}>
                                                             {user.role}
                                                         </span>

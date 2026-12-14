@@ -221,13 +221,13 @@ const StudentDashboard = () => {
 
             {/* Sidebar */}
             <aside className={`glass-panel dashboard-sidebar ${isSidebarOpen ? 'open' : ''}`} style={{ width: '260px', margin: '1rem', padding: '1.5rem', display: 'flex', flexDirection: 'column', borderRadius: '1.25rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2.25rem', paddingBottom: '1.25rem', borderBottom: '1px solid rgba(251, 191, 36, 0.16)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2.25rem', paddingBottom: '1.25rem', borderBottom: '1px solid rgba(251, 146, 60, 0.16)' }}>
                     <div style={{
                         width: '38px',
                         height: '38px',
                         borderRadius: '0.75rem',
-                        background: 'rgba(245, 158, 11, 0.14)',
-                        border: '1px solid rgba(251, 191, 36, 0.35)',
+                        background: 'rgba(249, 115, 22, 0.14)',
+                        border: '1px solid rgba(251, 146, 60, 0.35)',
                         color: 'var(--accent-primary)',
                         display: 'flex',
                         alignItems: 'center',
@@ -266,7 +266,7 @@ const StudentDashboard = () => {
                                 fontWeight: '700',
                                 padding: '0.15rem 0.55rem',
                                 borderRadius: '999px',
-                                background: 'rgba(245, 158, 11, 0.18)',
+                                background: 'rgba(249, 115, 22, 0.18)',
                                 color: 'var(--accent-light)'
                             }}>
                                 {totalComplaints}
@@ -275,15 +275,15 @@ const StudentDashboard = () => {
                     </a>
                 </nav>
 
-                <div style={{ marginTop: 'auto', paddingTop: '1.25rem', borderTop: '1px solid rgba(168, 162, 158, 0.15)', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                <div style={{ marginTop: 'auto', paddingTop: '1.25rem', borderTop: '1px solid rgba(148, 163, 184, 0.15)', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                     <div className="user-profile-badge" style={{
                         display: 'flex',
                         alignItems: 'center',
                         gap: '0.75rem',
                         padding: '0.6rem 0.75rem',
                         borderRadius: '0.85rem',
-                        background: 'rgba(12, 10, 8, 0.72)',
-                        border: '1px solid rgba(251, 191, 36, 0.2)'
+                        background: 'rgba(10, 14, 22, 0.72)',
+                        border: '1px solid rgba(251, 146, 60, 0.2)'
                     }}>
                         <div style={{
                             width: '36px',
@@ -293,7 +293,7 @@ const StudentDashboard = () => {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            color: '#140e02'
+                            color: '#1a0a02'
                         }}>
                             <User size={18} />
                         </div>
@@ -413,7 +413,7 @@ const StudentDashboard = () => {
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
                             {/* Overall Stats Section */}
                             <div className="stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '1rem' }}>
-                                <StatCard title="Total" count={totalComplaints} icon={<BarChart3 size={22} />} color="#fbbf24" bg="rgba(245, 158, 11, 0.14)" border="rgba(251, 191, 36, 0.32)" />
+                                <StatCard title="Total" count={totalComplaints} icon={<BarChart3 size={22} />} color="#fb923c" bg="rgba(249, 115, 22, 0.14)" border="rgba(251, 146, 60, 0.32)" />
                                 <StatCard title="Pending" count={pendingComplaints} icon={<Clock size={22} />} color="#fbbf24" bg="rgba(245, 158, 11, 0.14)" border="rgba(251, 191, 36, 0.32)" />
                                 <StatCard title="Accepted" count={acceptedComplaints} icon={<Check size={22} />} color="#7dd3fc" bg="rgba(14, 165, 233, 0.16)" border="rgba(56, 189, 248, 0.35)" />
                                 <StatCard title="Resolved" count={resolvedComplaints} icon={<CheckCircle size={22} />} color="#34d399" bg="rgba(16, 185, 129, 0.14)" border="rgba(52, 211, 153, 0.32)" />
@@ -430,8 +430,8 @@ const StudentDashboard = () => {
                                         fontWeight: '600',
                                         padding: '0.35rem 0.9rem',
                                         borderRadius: '999px',
-                                        background: 'rgba(245, 158, 11, 0.12)',
-                                        border: '1px solid rgba(251, 191, 36, 0.28)'
+                                        background: 'rgba(249, 115, 22, 0.12)',
+                                        border: '1px solid rgba(251, 146, 60, 0.28)'
                                     }}>
                                         Total: {studentComplaints.length} entries
                                     </span>
@@ -448,8 +448,8 @@ const StudentDashboard = () => {
                                             width: '72px',
                                             height: '72px',
                                             borderRadius: '50%',
-                                            background: 'rgba(245, 158, 11, 0.12)',
-                                            border: '1px solid rgba(251, 191, 36, 0.28)',
+                                            background: 'rgba(249, 115, 22, 0.12)',
+                                            border: '1px solid rgba(251, 146, 60, 0.28)',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',
@@ -494,12 +494,12 @@ const StudentDashboard = () => {
                                                         {isExpanded && (
                                                             <div style={{
                                                                 padding: '0.9rem 1rem',
-                                                                background: 'rgba(12, 10, 8, 0.78)',
+                                                                background: 'rgba(10, 14, 22, 0.78)',
                                                                 borderRadius: '0.65rem',
                                                                 marginBottom: '0.85rem',
-                                                                border: '1px solid rgba(251, 191, 36, 0.18)'
+                                                                border: '1px solid rgba(251, 146, 60, 0.18)'
                                                             }}>
-                                                                <p style={{ color: '#d6d3d1', fontSize: '0.92rem', lineHeight: 1.6, margin: 0 }}>{complaint.description || complaint.issue}</p>
+                                                                <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.6, margin: 0 }}>{complaint.description || complaint.issue}</p>
                                                             </div>
                                                         )}
 
@@ -511,10 +511,10 @@ const StudentDashboard = () => {
                                                                 fontSize: '0.78rem',
                                                                 fontWeight: '600',
                                                                 color: 'var(--accent-light)',
-                                                                background: 'rgba(245, 158, 11, 0.12)',
+                                                                background: 'rgba(249, 115, 22, 0.12)',
                                                                 padding: '0.25rem 0.75rem',
                                                                 borderRadius: '999px',
-                                                                border: '1px solid rgba(251, 191, 36, 0.28)'
+                                                                border: '1px solid rgba(251, 146, 60, 0.28)'
                                                             }}>
                                                                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--accent-primary)', display: 'inline-block' }}></span>
                                                                 {complaint.category || 'General'}
